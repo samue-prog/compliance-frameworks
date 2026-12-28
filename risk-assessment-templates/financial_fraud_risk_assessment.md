@@ -1,19 +1,31 @@
 # Financial Fraud Risk Assessment Template
 
-**Entity:** [Company Name]  
-**Department:** Finance / Accounting  
-**Assessment Date:** [Date]
+**Assessment Period:** [YYYY-Q#]  
+**Assessor / Lead Investigator:** [Name, CFE]  
+**Objective:** Identify inherent fraud risks across payment channels, internal operations, and third-party ecosystems; evaluate control effectiveness; and define residual risk mitigation actions.
 
-| Risk ID | Risk Description | Impact (1-5) | Likelihood (1-5) | Risk Score | Mitigation Strategy |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| FR-01 | **Management Override:** Unauthorized manual journal entries to inflate revenue. | 5 | 2 | 10 | Monthly review of manual entries by Internal Audit. |
-| FR-02 | **Asset Misappropriation:** Employees submitting fake expense reimbursements. | 3 | 4 | 12 | Automated software flag for duplicate receipts/out-of-policy spend. |
-| FR-03 | **Vendor Fraud:** Creation of "ghost vendors" to divert company funds. | 5 | 2 | 10 | Strict vendor onboarding process with independent verification. |
-| FR-04 | **Data Breach:** Unauthorized access to sensitive payroll data. | 4 | 3 | 12 | Implementation of Multi-Factor Authentication (MFA) and access logs. |
+---
 
-**Scoring Key:**
-- **Impact:** 1 (Negligible) to 5 (Catastrophic)
-- **Likelihood:** 1 (Rare) to 5 (Almost Certain)
-- **Risk Score:** Impact x Likelihood
+## 1. Risk Scoring Methodology
+- **Likelihood (1–5):** 1 = Rare, 2 = Unlikely, 3 = Possible, 4 = Likely, 5 = Almost Certain
+- **Impact (1–5):** Financial loss, regulatory penalty (CBK/FRC), & reputational impact
+- **Inherent Risk Score** = `Likelihood × Impact` (1–25)
+- **Control Effectiveness:** Strong (Reduces risk by 60%+), Moderate (30–59%), Weak (<30%)
 
-**Prepared By:** Moturi Sam
+---
+
+## 2. Fraud Risk Register
+
+| Risk ID | Fraud Typology / Scheme | Channel / Process | Inherent Likelihood | Inherent Impact | Inherent Score | Existing Preventive & Detective Controls | Control Rating | Residual Risk | Recommended Action / Analytics Rule |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :---: | :--- |
+| **FR-01** | Multi-account mule syndicates & rapid cash-out | Mobile & Digital Banking | 5 | 5 | **25 (Critical)** | Real-time velocity rules; device/beneficiary link analysis | Moderate | **High** | Deploy calibrated ML risk scoring & automated temporary hold rules |
+| **FR-02** | Account Takeover (ATO) via SIM-swap / social engineering | Card & Mobile App | 4 | 5 | **20 (High)** | Step-up OTP; behavioral anomaly & geo-velocity checks | Moderate | **Medium** | Enforce device binding & anomalous login + transfer correlation |
+| **FR-03** | Collusive vendor/procurement over-invoicing | Procurement & AP | 3 | 4 | **12 (Medium)** | 3-way PO matching; vendor master change audit logs | Moderate | **Medium** | Quarterly SQL duplicate-invoice & employee-vendor cross-match |
+| **FR-04** | Insider abuse / unauthorized dormant account reactivation | Core Banking Operations | 3 | 5 | **15 (High)** | Maker-checker dual control; privileged access logging | Strong | **Low** | Daily automated alert on dormant account reactivation + immediate withdrawal |
+
+---
+
+## 3. Root Cause & Control Gap Summary
+1. **Top Exposure:** `[Describe highest residual risk area]`
+2. **Data & Monitoring Gaps:** `[e.g., Delayed batch feeds from third-party payment aggregators]`
+3. **Remediation Owner & Target Date:** `[Owner | YYYY-MM-DD]`
