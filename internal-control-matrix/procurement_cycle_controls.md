@@ -1,11 +1,10 @@
-# Internal Control Matrix: Procurement to Pay (P2P)
+# Internal Control Matrix: Procurement-to-Pay (P2P) Cycle
 
-| Control ID | Control Objective | Control Description | Frequency | Owner | Testing Procedure (Forensic Audit) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| P2P-01 | Ensure only valid goods are paid for. | **Three-Way Match:** System matches Purchase Order, Receiving Report, and Vendor Invoice. | Transactional | AP Manager | Inspect a sample of 30 payments; verify all three documents match. |
-| P2P-02 | Prevent unauthorized spend. | **Approval Limits:** Purchases over $5,000 require CFO signature. | Transactional | CFO | Review system logs for any POs approved above user limits. |
-| P2P-03 | Prevent duplicate payments. | **Duplicate Check:** System prevents entry of an invoice number already in the database. | Automated | IT Systems | Attempt to enter a duplicate invoice number in the test environment. |
-| P2P-04 | Ensure Segregation of Duties. | The person who adds a vendor cannot be the person who issues a payment. | Continuous | HR/IT | Review User Access Matrix for conflicting permissions (SOD Analysis). |
+**Objective:** Prevent and detect vendor fraud, kickbacks, phantom billing, and conflict-of-interest schemes.
 
-**Status:** Active 
-**Last Reviewed:** 06/06/2026
+| Control ID | Process Stage | Fraud / Compliance Risk | Control Activity | Control Type | Frequency | Forensic / SQL Verification Method |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **P2P-01** | Vendor Onboarding | Fictitious vendors or employee-owned shell companies | Mandatory KYC/KYB verification (CR12, KRA PIN, bank confirmation) & conflict-of-interest check | Preventive | Per Vendor | SQL cross-join of Vendor Bank Accounts, Phone Numbers, and Addresses against Employee HR Master |
+| **P2P-02** | Requisition & PO | Split purchase orders to bypass approval limits | Automated ERP/system check aggregating POs to same vendor within 7-day rolling window | Preventive / Detective | Real-time / Weekly | SQL window function checking `SUM(amount)` per vendor within 7 days just below approval thresholds |
+| **P2P-03** | Goods Receipt & Invoicing | Duplicate invoicing or billing for undelivered goods | Strict 3-way match (PO, Goods Received Note, Invoice) prior to payment release | Preventive | Per Transaction | Duplicate detection on `(vendor_id, invoice_no, amount)` and fuzzy matching on invoice dates |
+| **P2P-04** | Vendor Master Maintenance | Unauthorized bank detail changes (BEC / insider fraud) | Segregation of duties + out-of-band callback verification for bank changes | Preventive | Per Change | Audit log review correlating `bank_account_updated_date` with `payment_run_date` (<72 hrs) |
